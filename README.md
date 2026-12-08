@@ -1,6 +1,6 @@
 # ODRE Energy Pipeline
 
-A small, tested Python pipeline that downloads public French energy datasets from the [Open Data Réseau Énergie (ODRE)](https://odre.opendatasoft.com) portal and stores them locally as raw files. It is built as a learning project in data engineering, and it is structured so it can later move to Databricks.
+A small, tested Python pipeline that downloads public French energy datasets from the [Open Data Réseau Énergie (ODRÉ)](https://odre.opendatasoft.com) portal and stores them locally as raw files. It is built as a learning project in data engineering, and it is structured so it can later move to Databricks.
 
 The project follows electricity flowing through the national transmission network (Réseau Public de Transport, or RPT). It tracks how much energy each source injects into the grid, such as nuclear, hydro, wind, and solar, and how much is withdrawn by consumers, pumped storage, and batteries. This makes it useful for studying solar output in the context of total national supply and demand.
 
