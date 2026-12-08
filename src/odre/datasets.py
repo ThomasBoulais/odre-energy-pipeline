@@ -1,26 +1,34 @@
-import os 
-import requests 
-import json
+import logging
 from pathlib import Path
 
-DATASET_FOLDER_PATH = Path(__file__).parent / "data" / "datasets"
+from odre.client import fetch_bytes
+from odre.config import DATASET_DIR, DATASET_IDS, DATASET_URL
 
-l_datasets = [
-    "equilibre-national-mensuel-rpt-injection-soutirage",
-    "soutirages-regionaux-quotidiens-provisoires-rpt",
-    "soutirages-quotidiens-provisoires-rpt-par-section",
-]
+log = logging.getLogger(__name__)
 
-os.makedirs(DATASET_FOLDER_PATH, exist_ok=True)
+def download_dataset(dataset_id: str, out_dir: Path | None = None) -> Path:
+    out_dir = out_dir or DATASET_DIR
+    out_dir.mkdir(parents=True, exist_ok=True)
 
-for e_dataset in l_datasets:
-    url = f"https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/{e_dataset}/exports/json"
+    payload = fetch_bytes(DATASET_URL.format(dataset_id=dataset_id))
 
-    response = requests.get(url)
-    print(f"{e_dataset} - {response.status_code}")
+    target = out_dir / f"{dataset_id}.json"
+    tmp = target.with_name(target.name + ".tmp")
+    tmp.write_bytes(payload) # store the response exactly as received
+    tmp.replace(target)
+    return target
 
 
-    with open(DATASET_FOLDER_PATH / f'{e_dataset}.json', mode='w', encoding="utf-8") as file:
-        j_content = json.loads(response.content)
-        json.dump(j_content, file, ensure_ascii=False, indent=4)
-        # file.write(response.content)
+def download_datasets(dataset_ids: list[str] | None = None,
+                      out_dir: Path | None = None) -> list[Path]:
+    saved, failed = [], []
+    for dataset_id in dataset_ids or DATASET_IDS:
+        try:
+            saved.append(download_dataset(dataset_id=dataset_id, out_dir=out_dir))
+        except Exception:
+            log.exception("Failed to download dataset %s", dataset_id)
+            failed.append(dataset_id)
+    
+    if failed:
+        raise RuntimeError(f"{len(failed)} datasets(s) failed: {failed}")
+    return saved
