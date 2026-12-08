@@ -1,4 +1,4 @@
-# ODRE Energy Pipeline
+# ODRÉ Energy Pipeline
 
 A small, tested Python pipeline that downloads public French energy datasets from the [Open Data Réseau Énergie (ODRÉ)](https://odre.opendatasoft.com) portal and stores them locally as raw files. It is built as a learning project in data engineering, and it is structured so it can later move to Databricks.
 
@@ -6,7 +6,7 @@ The project follows electricity flowing through the national transmission networ
 
 ## What it does
 
-1. **Lists** the datasets available in the ODRE catalog and saves a catalog snapshot.
+1. **Lists** the datasets available in the ODRÉ catalog and saves a catalog snapshot.
 2. **Downloads** a set of solar and wind production datasets as JSON.
 3. **Stores** each raw response unchanged, so every later step can be re-run from the original data.
 
@@ -88,7 +88,7 @@ odre-energy-pipeline/
 | `soutirages-regionaux-quotidiens-provisoires-rpt` | Daily, half-hourly, by region | Provisional electricity withdrawals from the RPT, by economic sector and voltage level | `date` (`YYYY-MM-DD`), `secteur_activite_economique`, `code_tension`, `libelle_tension`, `00h00` to `23h30` |
 | `soutirages-quotidiens-provisoires-rpt-par-section` | Daily, half-hourly, by grid section | Provisional electricity withdrawals by grid section, economic sector, and voltage level, with a daily energy total | `date`, `secteur_activite_economique`, `code_tension`, `libelle_tension`, `00h00` to `23h30`, `nombre_de_points_de_soutirage`, `energie_journaliere`, `qualite` |
 
-The API is documented at the ODRE portal. Check each dataset's licence on its page before reusing the data outside this project.
+The API is documented at the ODRÉ portal. Check each dataset's licence on its page before reusing the data outside this project.
 
 ## Testing
 
@@ -96,7 +96,7 @@ Tests run without touching the network or your real data folder. Each test uses 
 
 ```bash
 pytest              # Fast, offline tests
-pytest -m network   # Optional live checks against real ODRE API
+pytest -m network   # Optional live checks against real ODRÉ API
 ```
 
 ## Troubleshooting
@@ -108,7 +108,7 @@ You are using the system Python instead of the virtual environment. Activate `.v
 The package is not installed in the active environment. Run `python -m pip install -e ".[dev]"` from the project root.
 
 **Tests pass locally but a download fails**  
-The ODRE service may be temporarily unavailable. The client retries automatically for server errors, but a persistent failure will still show up in the logs.
+The ODRÉ service may be temporarily unavailable. The client retries automatically for server errors, but a persistent failure will still show up in the logs.
 
 ## Roadmap
 
