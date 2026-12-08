@@ -16,3 +16,8 @@ dev = ["pytest"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["network: hits the live ODRE API (run with -m network)"]
+addopts = "-m 'not network'"
