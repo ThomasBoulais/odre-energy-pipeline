@@ -36,7 +36,7 @@ pytest
 
 ## Usage
 
-Download the catalog:
+Download the catalog and preselected datasets:
 
 ```bash
 python3 -m odre.cli
