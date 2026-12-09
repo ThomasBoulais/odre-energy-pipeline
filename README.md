@@ -12,7 +12,7 @@ The project follows electricity flowing through the national transmission networ
 
 ## Requirements
 
-- Python 3.11 or newer
+- Python 3.10 or newer
 - An internet connection (only for the download step and the optional live tests)
 - Git
 
